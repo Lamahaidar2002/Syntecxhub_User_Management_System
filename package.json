@@ -1,0 +1,26 @@
+{
+  "name": "syntecxhub_user_management_system",
+  "version": "1.0.0",
+  "description": "User Management System using Node.js, Express.js and MongoDB for SYNTECXHUB Week 2 internship.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lamahaidar2002/Syntecxhub_User_Management_System.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Lamahaidar2002/Syntecxhub_User_Management_System/issues"
+  },
+  "homepage": "https://github.com/Lamahaidar2002/Syntecxhub_User_Management_System#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  }
+}
