@@ -2,10 +2,29 @@ const express = require("express");
 const mongoose = require("mongoose");
 require("dotenv").config();
 const User = require("./models/User");
+const authenticate = require("./middleware/auth");
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+app.use("/users", authenticate);
+function handleError(error, res) {
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+
+    if (error.code === 11000) {
+        return res.status(409).json({
+            message: "Email already exists"
+        });
+    }
+
+    return res.status(500).json({
+        message: "Internal server error"
+    });
+}
 
 async function connectDB() {
     try {
@@ -32,15 +51,19 @@ app.get("/users", async (req, res) => {
         const users = await User.find();
         res.status(200).json(users);
     } catch (error) {
-        res.status(500).json({
-            message: "Failed to retrieve users"
-        });
-    }
+    return handleError(error, res);
+}
 });
 
 app.get("/users/:id", async (req, res) => {
     try {
         const id = req.params.id;
+        if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({
+        message: "Invalid user ID"
+    });
+}
+        
         const user = await User.findById(id);
 
         if (!user) {
@@ -51,10 +74,8 @@ app.get("/users/:id", async (req, res) => {
 
         res.status(200).json(user);
     } catch (error) {
-        res.status(500).json({
-            message: "Failed to retrieve user"
-        });
-    }
+    return handleError(error, res);
+}
 });
 
 app.post("/users", async (req, res) => {
@@ -69,14 +90,17 @@ app.post("/users", async (req, res) => {
 
         res.status(201).json(newUser);
     } catch (error) {
-        res.status(400).json({
-            message: "Failed to create user"
-        });
-    }
+    return handleError(error, res);
+}
 });
 app.put("/users/:id", async (req, res) => {
     try {
         const id = req.params.id;
+        if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({
+        message: "Invalid user ID"
+    });
+}
         const { name, email, role } = req.body || {};
 
         const updatedUser = await User.findByIdAndUpdate(
@@ -93,14 +117,17 @@ app.put("/users/:id", async (req, res) => {
 
         res.status(200).json(updatedUser);
     } catch (error) {
-        res.status(400).json({
-            message: "Failed to update user"
-        });
-    }
+    return handleError(error, res);
+}
 });
 app.delete("/users/:id", async (req, res) => {
     try {
         const id = req.params.id;
+        if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({
+        message: "Invalid user ID"
+    });
+}
 
         const deletedUser = await User.findByIdAndDelete(id);
 
@@ -114,10 +141,8 @@ app.delete("/users/:id", async (req, res) => {
             message: "User deleted successfully"
         });
     } catch (error) {
-        res.status(400).json({
-            message: "Failed to delete user"
-        });
-    }
+    return handleError(error, res);
+}
 });
 
 connectDB().then(() => {
