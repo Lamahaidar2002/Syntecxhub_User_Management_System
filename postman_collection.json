@@ -1,0 +1,374 @@
+{
+  "info": {
+    "_postman_id": "4bbaeb2b-0769-4da8-9f23-488a9e897c27",
+    "name": "User Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60662507",
+    "_collection_link": "https://go.postman.co/collection/60662507-4bbaeb2b-0769-4da8-9f23-488a9e897c27?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Users",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unauthorized Request",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User by ID",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users/6b0cb4b1d08de3def84ab888",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users",
+            "6b0cb4b1d08de3def84ab888"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Duplicate Email",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"lama@example.com\",\n    \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Email",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"invalidemail\",\n    \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Updated Test User\",\n    \"email\": \"test@example.com\",\n    \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users/6b0df05a390bb339e81e6460",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users",
+            "6b0df05a390bb339e81e6460"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{vault:api-password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Github-Token",
+            "value": "{{vault:github-token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://ideal-garbanzo-vp5xpxg55jv4h74j-3000.app.github.dev/users/6b0df05a390bb339e81e6460",
+          "protocol": "https",
+          "host": [
+            "ideal-garbanzo-vp5xpxg55jv4h74j-3000",
+            "app",
+            "github",
+            "dev"
+          ],
+          "path": [
+            "users",
+            "6b0df05a390bb339e81e6460"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
